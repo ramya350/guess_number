@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess Number</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Background bubbles -->
+<div class="bg"></div>
+<div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+    <h1>🎯 Guess the Number (1 to 10)</h1>
+
+    <h2>Attempts Left: <span th:text="${attemptsLeft}"></span></h2>
+
+    <p class="hint" th:if="${hint != null}" th:text="${hint}"></p>
+
+    <form action="/guess" method="post">
+        <input type="number" name="guess" min="1" max="10" required placeholder="Enter your number">
+        <button class="btn" type="submit">Submit</button>
+    </form>
+
+    <form action="/restart" method="post">
+        <button class="btn restart" type="submit">Restart</button>
+    </form>
+</div>
+
+</body>
+</html>

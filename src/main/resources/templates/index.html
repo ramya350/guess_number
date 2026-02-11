@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess Game</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Background bubbles -->
+<div class="bg"></div>
+<div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+    <h1 id="readyText">🎮 Are you ready for game?</h1>
+
+    <form action="/start" method="post">
+        <button class="btn go" type="submit">GO ➜</button>
+    </form>
+</div>
+
+<script>
+    function speakFemale(text) {
+        let speech = new SpeechSynthesisUtterance(text);
+        speech.lang = "en-US";
+        speech.rate = 1;
+        speech.pitch = 1.2; // slightly higher pitch (female feel)
+
+        let voices = window.speechSynthesis.getVoices();
+
+        // Try to find female voice
+        let femaleVoice = voices.find(v =>
+            v.name.toLowerCase().includes("female") ||
+            v.name.toLowerCase().includes("woman") ||
+            v.name.toLowerCase().includes("zira") ||   // Windows
+            v.name.toLowerCase().includes("susan") ||  // some systems
+            v.name.toLowerCase().includes("samantha")  // mac
+        );
+
+        if (femaleVoice) {
+            speech.voice = femaleVoice;
+        }
+
+        window.speechSynthesis.speak(speech);
+    }
+
+    // IMPORTANT: voices load late in some browsers
+    window.speechSynthesis.onvoiceschanged = function() {
+        speakFemale("Are you ready for game?");
+    };
+
+    // fallback (if voiceschanged doesn't fire)
+    window.onload = function() {
+        setTimeout(() => {
+            speakFemale("Are you ready for game?");
+        }, 500);
+    };
+</script>
+
+</body>
+</html>
